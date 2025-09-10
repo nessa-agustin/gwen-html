@@ -1,0 +1,200 @@
+ * {
+     font-family: 'Special Elite', Arial, sans-serif;
+     box-sizing: border-box;
+     font-weight: normal;
+     letter-spacing: 0.8px;
+ }
+
+  body {
+       margin: 10px;
+      background: url("https://static.wixstatic.com/media/216203_0b58b348f4f24fdb902368832540937a~mv2.png") no-repeat center center fixed;
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #800040;
+      overflow-x: auto;
+    }
+
+ .sidebar.left img {
+     width: 100%;
+     object-fit: contain;
+ }
+
+ .sidebar {
+     margin-top: 20px;
+ }
+
+ .nav-buttons button {
+     background-color: #D695A7;
+     border: none;
+     padding: 12px 1px;
+     margin: 6px 0;
+     width: 100%;
+     border-radius: 12px;
+     cursor: pointer;
+     font-size: 13px;
+     color: #800040;
+     text-align: center;
+     transition: background 0.3s;
+ }
+
+ .main-title {
+     font-size: 36px;
+     margin-bottom: 20px;
+     color: #800040;
+     text-align: center;
+ }
+
+ .vtuber-profile {
+     background: #ffd6e8;
+     border: 1px solid #b5527f;
+     border-radius: 12px;
+     padding: 15px;
+     margin-top: 15px;
+     color: #800040;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+ }
+
+ .vtuber-pfp {
+     width: 150px;
+     height: 150px;
+     border-radius: 12px;
+     object-fit: cover;
+     margin-right: 15px;
+     margin-bottom: 10px;
+     flex-shrink: 0;
+ }
+
+ .vtuber-info {
+     display: flex;
+     flex-direction: column;
+     flex: 1;
+ }
+
+ .scrollable-text {
+     max-height: 520px;
+     overflow-y: auto;
+     margin-top: 10px;
+     padding-right: 5px;
+ }
+
+ .image-bullets {
+     list-style: none;
+     padding-left: 0;
+ }
+
+ .image-bullets li,
+ .image-bullets le,
+ .image-bullets lo {
+     display: flex;
+     align-items: center;
+     margin: 6px 0;
+     padding-left: 22px;
+     position: relative;
+ }
+
+ .image-bullets li::before {
+     content: "";
+     position: absolute;
+     left: 0;
+     width: 18px;
+     height: 18px;
+     background: url("https://static.wixstatic.com/media/216203_9c9a0efe8c5a4eba80bb8ce3b4996b28~mv2.gif") no-repeat center;
+     background-size: contain;
+ }
+
+ .image-bullets le::before {
+     content: "";
+     position: absolute;
+     left: 0;
+     width: 18px;
+     height: 18px;
+     background: url("https://static.wixstatic.com/media/216203_e9b0881165ab4f39af76daf32e1678c9~mv2.gif") no-repeat center;
+     background-size: contain;
+ }
+
+ .image-bullets lo::before {
+     content: "";
+     position: absolute;
+     left: 0;
+     width: 18px;
+     height: 18px;
+     background: url("https://static.wixstatic.com/media/216203_007f2b3761fe48ba8980bd202de9cf31~mv2.gif") no-repeat center;
+     background-size: contain;
+ }
+
+ .social-buttons a {
+     display: block;
+     width: 100%;
+     padding: 8px 10px;
+     margin: 4px 0;
+     background-color: #D695A7;
+     color: #800040;
+     text-decoration: none;
+     border-radius: 8px;
+     text-align: center;
+     font-size: 14px;
+     transition: background 0.3s;
+ }
+
+ .social-buttons a:hover {
+     background-color: #E7C0CA;
+ }
+
+ .stamps-container {
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: center;
+     align-items: center;
+     gap: 0px;
+     padding: 0;
+     margin-top: 5px;
+ }
+
+ .stamp {
+     width: 70px;
+     height: 70px;
+     object-fit: contain;
+ }
+
+  iframe {
+      width: 100%;
+      height: 150px;
+      border: none;
+    }
+
+/* Responsive styles for small screens */
+@media (max-width: 576px) {
+    .sidebar.left, .content, .sidebar.right {
+        margin-bottom: 20px;
+    }
+    
+    .sidebar.right {
+        margin-top: 0;
+    }
+    
+    .nav-buttons button {
+        font-size: 12px;
+        padding: 10px 1px;
+    }
+    
+    .vtuber-pfp {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .main-title {
+        font-size: 28px;
+    }
+    
+    .stamps-container {
+        justify-content: space-around;
+    }
+    
+    .stamp {
+        width: 60px;
+        height: 60px;
+    }
+}

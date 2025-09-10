@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Hayazame Haru's Ship</title>
+  <meta name="viewport" content="width=1100, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="icon" sizes="192x192" href="shark.gif" type="image/x-icon" />
+  <link rel="shortcut icon" href="shark.gif" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="shark.gif" type="image/x-icon" />
+  <style>
+    * {
+      font-family: 'Special Elite', Arial, sans-serif;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-weight: normal;
+      letter-spacing: 0.8px;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+    }
+
+    body {
+      margin: 0;
+      background: url("https://static.wixstatic.com/media/216203_0b58b348f4f24fdb902368832540937a~mv2.png") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #800040;
+    }
+
+    .container {
+      position: relative;
+      display: flex;
+      width: 1100px;
+      min-width: 1100px;
+      height: 650px;
+      background: url("https://static.wixstatic.com/media/216203_4c4c7af377254864adfb4f030c7a71b3~mv2.png") no-repeat center center;
+      background-size: 100% 100%;
+      overflow: visible;
+      align-items: stretch;
+      z-index: 0;
+      border-radius: 0;
+      padding: 0;
+      margin: 20px auto;
+      left: 50%;
+      transform: translateX(-60%);
+    }
+
+
+    .sidebar.left {
+      width: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      flex-shrink: 0;
+      z-index: 1;
+      position: relative;
+    }
+
+    .sidebar.left img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      margin-bottom: 0px;
+    }
+
+    .nav-button {
+      background-color: #D695A7;
+      border: none;
+      padding: 12px 1px;
+      margin: 6px 0;
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #800040;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .nav-button:hover {
+      background-color: #E7C0CA;
+    }
+
+    .content {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      padding: 15px;
+      color: #800040;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h2,
+    p {
+      color: #800040;
+    }
+
+    .sidebar.right {
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      z-index: 1;
+      position: relative;
+      left: -220px;
+    }
+
+    .social-button {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      margin: 4px 0;
+      background-color: #D695A7;
+      color: #800040;
+      text-decoration: none;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .social-button:hover {
+      background-color: #E7C0CA;
+    }
+
+    iframe {
+      margin-top: 10px;
+      width: 100%;
+      height: 150px;
+      border: none;
+    }
+
+    .vtuber-profile {
+      display: flex;
+      align-items: flex-start;
+      background: #ffd6e8;
+      border: 1px solid #b5527f;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+      color: #800040;
+      flex-wrap: wrap;
+    }
+
+    .vtuber-pfp {
+      width: 150px;
+      height: 150px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-right: 15px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .vtuber-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .stamps-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0px;
+      padding: 0;
+      margin-top: 5px;
+    }
+
+    .stamp {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+    }
+
+    .flex-container {
+      display: flex;
+      flex-direction: column;
+      width: 70;
+    }
+
+    .flex-item-left {
+      flex: 1;
+    }
+
+    .changetxt {
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 5px;
+      line-height: 1.4em;
+    }
+
+    body {
+      font-family: 'Special Elite', Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    h3 {
+      font-size: 15px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+
+    .scrollable-text {
+      max-height: 520px;
+      overflow-y: auto;
+      margin-top: 10px;
+      padding-right: 5px;
+    }
+
+    .divider {
+      display: block;
+      margin: 20px auto;
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+    }
+
+
+    #wardrobe.page {
+      padding: 20px;
+      text-align: center;
+    }
+
+    #wardrobe .wardrobe-img {
+      margin-top: 15px;
+    }
+
+    #wardrobe .wardrobe-img img {
+      max-width: 90%;
+      height: auto;
+      display: block;
+      margin: 40px auto 0 -120px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(105, 56, 75, 0.3);
+      width: 800px;
+    }
+
+    #wardrobe h2,
+    #wardrobe p {
+      text-align: left;
+      margin: 10px 0 0 50px;
+    }
+
+    #pet-bed {
+      position: relative;
+      top: 30px;
+      left: -300px;
+      max-width: 500px;
+    }
+
+    #pet-bed .mascot-container {
+      display: flex;
+      justify-content: flex-start;
+      gap: 50px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    #pet-bed .mascot {
+      text-align: center;
+      max-width: 220px;
+    }
+
+    #pet-bed .mascot img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(105, 56, 75, 0.3);
+    }
+
+    #pet-bed .mascot h3 {
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    #pet-bed .scrollable-text {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 20px;
+      width: 550px;
+      background: #ffd6e8;
+      border: 2px solid #ff8fc1;
+      border-radius: 12px;
+      padding: 10px;
+      color: #800040;
+      line-height: 1.4em;
+      position: relative;
+
+      -webkit-overflow-scrolling: touch;
+      pointer-events: auto;
+    }
+
+
+    #pet-bed .divider {
+      margin: 20px auto;
+      width: 80%;
+      max-width: 500px;
+      display: block;
+      height: auto;
+    }
+
+    #pc {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 570px;
+      height: 600px;
+      padding: 60px 10px 10px 10px;
+      box-sizing: border-box;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    #pc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 230, 243, 0.95);
+      border: 2px solid #ff8fc1;
+      border-radius: 8px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #pc>* {
+      position: relative;
+      z-index: 2;
+    }
+
+    #pc iframe {
+      display: block;
+      top: -90px;
+      margin: 40px auto 20px auto;
+      width: 100%px;
+      height: 585px;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .image-bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .image-bullets li,
+    .image-bullets le,
+    .image-bullets lo {
+      display: flex;
+      align-items: center;
+      margin: 6px 0;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .image-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      background: url("https://static.wixstatic.com/media/216203_9c9a0efe8c5a4eba80bb8ce3b4996b28~mv2.gif") no-repeat center;
+      background-size: contain;
+    }
+
+    .image-bullets le::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      background: url("https://static.wixstatic.com/media/216203_e9b0881165ab4f39af76daf32e1678c9~mv2.gif") no-repeat center;
+      background-size: contain;
+    }
+
+    .image-bullets lo::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      background: url("https://static.wixstatic.com/media/216203_007f2b3761fe48ba8980bd202de9cf31~mv2.gif") no-repeat center;
+      background-size: contain;
+    }
+
+
+    /* FOR MOBILE VIEW */
+    @media (max-width: 1200px) {
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .container {
+        margin: 20px auto;
+        left: 59%;
+        transform: translateX(-50%) scale(0.8);
+        transform-origin: top center;
+      }
+
+      .sidebar.right {
+        position: relative;
+        left: -10%;
+        margin-top: 20px;
+        transform: translateX(-50%) scale(0.8);
+      }
+
+      #pc::before {
+        transform: scale(0.8);
+        transform-origin: top center;
+        left: 5%;
+        width: 100%;
+        height: 550px;
+      }
+
+      #pc iframe {
+        transform: scale(0.8);
+        transform-origin: top center;
+        left: 5%;
+        width: 100%;
+        height: 535px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        transform: translateX(-50%) scale(0.8);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        transform: translateX(-50%) scale(0.7);
+      }
+    }
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <div class="container">
+    <div class="sidebar left">
+      <img id="profileImage" src="./Assets/main-room.gif" alt="Profile">
+      <button class="nav-button" onclick="navigate('main-room')">Main Info and VTuber Rules</button>
+      <button class="nav-button" onclick="navigate('wardrobe')">Wardrobe (Model Refs)</button>
+      <button class="nav-button" onclick="navigate('pet-bed')">Pet Bed (Mascots Refs)</button>
+      <button class="nav-button" onclick="navigate('pc')">PC (Anon Letters & Art)</button>
+    </div>
+
+    <div class="content">
+      <div id="main-room" class="page active" style="width: 570px;">
+        <h1><b>About Captain</b></h1>
+        <div class="vtuber-profile">
+          <img src="https://static.wixstatic.com/media/216203_ea9fc4a1ebf64e46a758cf169778caaa~mv2.jpg" alt="VTuber PFP"
+            class="vtuber-pfp">
+          <div class="vtuber-info">
+            <div class="scrollable-text">
+              <ul class="image-bullets">
+
+                <h3><b>NAME: HAYAZAME HARU</b></h3>
+                <p>
+                  <li>GENDER: BIO ( ♂️ )</li>
+                </p>
+                <p>
+                  <li>PRONOUNS: She/Her, He/Him it doesn't matter</li>
+                </p>
+                <p>
+                  <li>POSITION: Naval Admiral</li>
+                </p>
+                <p>
+                  <li>CANON AGE: 20 ADULT</li>
+                </p>
+                <p>
+                  <li>CANON BIRTHDATE: 01/05</li>
+                </p>
+                <p>
+                  <li>CANON HEIGHT: 145 cm.</li>
+                </p>
+                <p>
+                  <li>OSHI MARK: 🦈🚢</li>
+                </p>
+                <p>
+                  <li>TAGS: #HaruRVART﹕#HaruRVNSFW﹕#HaruRVAI</li>
+                </p>
+                <p>
+                  <li>VIEWER FANNAME: Lagoon Rookies</li>
+                </p>
+                <p>
+                  <li>Major Proshipper</li>
+                </p>
+                <p>
+                  <li>FAV FOOD: Grilled Beluga Steak</li>
+                </p>
+                <p>
+                  <li>FAV DRINK: Rootbeer</li>
+                </p>
+                <p>
+                  <li>ROYAL SEAL COLOR: Pink</li>
+                </p>
+                <p>
+                  <li>SIBLING(S): Aoi Hayazame (twin sister)</li>
+                </p>
+                <img src="https://static.wixstatic.com/media/216203_16bc7cc992c64b1992e48f490ee1ae36~mv2.gif"
+                  alt="Divider" class="divider">
+                <h2>VTUBER RULES</h2>
+                <p>
+                  <le>Has not much boundaries with the model, NSFW fanarts of it and such is allowed as long as you're
+                    not stealing the character, USING IT TO CREATE ILLEGAL IRL ABUSE THINGS AND IMPLEMENTING IT INTO
+                    THINGS SUCH AS CSEM OR CSAM, OR claim it as yours or use it for scamming, THERE MIGHT BE LEGAL
+                    CONSEQUENCES ISSUED IF YOU BREAK THIS
+                </p>
+                </le>
+                <p>
+                  <le>VTuber's pilot life is strictly separate from the character's, the character is canonically
+                    single, all interactions are VTuber roleplays. 
+                </p>
+                </le>
+                <p>
+                  <le>VTuber Model should not be used in any political propaganda images, Captain is highly profiction
+                    as long as it's not illegal, that is all.</le>
+                </p>
+                <img src="https://static.wixstatic.com/media/216203_16bc7cc992c64b1992e48f490ee1ae36~mv2.gif"
+                  alt="Divider" class="divider">
+                <h2>INFORMATION</h2>
+                <p>"The crowned king of our Blue Lagoon Kingdom. One of the few last standing rare albino shark merfolk
+                  left after the damn Dolphin king went on an attacking rampage with his army, taking down Merfolk
+                  rulers after rulers, and then displaying their tails like some sort of sick twisted trophy...I really
+                  hate Dolphins...they are nothing but menaces to society...I hope his highness is able to enjoy a
+                  relaxing vacation and rest after our war's victory, I heard he had picked up a new hobby to kill some
+                  time." - ???</p>
+                <img src="https://static.wixstatic.com/media/216203_16bc7cc992c64b1992e48f490ee1ae36~mv2.gif"
+                  alt="Divider" class="divider">
+                <h2>ACHIEVEMENTS</h2>
+                <p>
+                  <lo>Lead the Battle of the Great Blue Lagoon (Victory).</lo>
+                </p>
+                <p>
+                  <lo>Liberate the species of Shark Merfolks against Dolphin Merfolk's Slavery (Victory).</lo>
+                </p>
+                <p>
+                  <lo>Abolish Shark Merfolk Slavery.</lo>
+                </p>
+                <p>
+                  <lo>1st Prince to join the war.</lo>
+                </p>
+              </ul>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="wardrobe" class="page">
+      <h2>Wardrobe (Model Refs)</h2>
+      <p>Hayazame Haru's VTuber Model Reference</p>
+
+      <div class="wardrobe-img">
+        <img src="https://static.wixstatic.com/media/216203_48bc6edbb93042c9ab39c4fa942a5523~mv2.png"
+          alt="Model Reference">
+      </div>
+    </div>
+
+    <div id="pet-bed" class="page">
+      <h2>Pet Bed (Mascots)</h2>
+
+      <div class="mascot-container">
+        <div class="mascot">
+          <h3>Del Pilar</h3>
+          <img src="https://static.wixstatic.com/media/216203_dc04b7f9b86a4dc8942286c16a144726~mv2.png" alt="Mascot 1">
+        </div>
+        <div class="mascot">
+          <h3>Missouri</h3>
+          <img src="https://static.wixstatic.com/media/216203_f4453e9840b2431ba9f9323211dc3f24~mv2.png" alt="Mascot 2">
+        </div>
+      </div>
+      <h3>Del Pilar is based on a real warship named Gregorio Del Pilar who used to be called
+        USCGC Hamilton, his pattern is also based on the Philippine Eagle. While Missouri is based
+        on a popular American warship the USS Missouri (BB-63), his pattern is based on the American Bald Eagle.</h3>
+
+      <div class="scrollable-text">
+        <ul class="image-bullets">
+          <h3>Did you know?</h3>
+          <p>
+            <lo>Dinosaurs were extinct on Earth before, but after the discovery of mana and mana training developed
+              more, creatures started to use the souls of Dead Humans to bring the creatures back again for warfare, the
+              art is called Necromancy and it specifically only works if the souls were previously from humans, which
+              are encased inside the attached magical gems on the creature's chests.</lo><br>
+            <lo>A Therizinosaurus' claws can grow as long as 3 feet in length, they are called "The Reaping Lizard" for
+              their long claws.</lo>
+            <lo>One of Haru's crews would cast a protective bubble over the heads of the two Theris so they could sleep
+              with Haru in his water filled room.</lo>
+          </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="pc" class="page">
+    <iframe src="https://haruhayazameanons.straw.page" scrolling="no" width="150px" height="600"
+      style="border: none; border-radius: 8px;">
+    </iframe>
+  </div>
+
+  <div class="sidebar right">
+    <a href="https://x.com/HayazameHaruRVT" class="social-button">Twitter</a>
+    <a href="https://aethy.com/@hayazameharu" class="social-button">Aethy</a>
+    <a href="https://odysee.com/@HaruHayazameRVT:1?r=HaYakzb6vc5JgMPua7BBmHUD5AQxmSpn"
+      class="social-button">Clipping</a>
+    <a href="https://kick.com/harurequinvt" class="social-button">Streaming</a>
+    <a href="https://subscribestar.adult/haru-hayazame-requin-v" class="social-button">Donations</a>
+    <a href="https://60105996-5110-484c-9049-cd2d08fb6fbd.filesusr.com/archives/216203_bbe7d586b34d4b66a762310c05010d39.zip?dn=Hetalia%20Deco%20Set.zip"
+      class="social-button">Pixels</a>
+    <iframe src="https://www.youtube.com/embed?listType=playlist&list=PLY4kodu4UG5nV-2VMDuPYMoENi19y5JYY"
+      allowfullscreen></iframe>
+    <div class="stamps-container">
+      <img src="https://static.wixstatic.com/media/216203_0d6ebad1582f4db98325dd3a4666b654~mv2.gif" alt="Stamp1"
+        class="stamp">
+      <img src="https://static.wixstatic.com/media/216203_7c640988e06248fe87edabba4860908c~mv2.gif" alt="Stamp2"
+        class="stamp">
+      <img src="https://static.wixstatic.com/media/216203_07d3c6753ea447258306246a664a76c6~mv2.png" alt="Stamp3"
+        class="stamp">
+      <img src="https://static.wixstatic.com/media/216203_ae2b8958522f48b1ba1a4254d1c18edb~mv2.png" alt="Stamp4"
+        class="stamp">
+    </div>
+  </div>
+  </div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"
+    integrity="sha512-xi/RZRIF/S0hJ+yJJYuZ5yk6/8pCiRlEXZzoguSMl+vk2i3m6UjUO/WcZ11blRL/O+rnj94JRGwt/CHbc9+6EA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    var bgm = new Howl({
+      src: ['https://haru-hayazame.nekoweb.org/BG.mp3'],
+      loop: true,
+      volume: 0,
+    });
+
+    bgm.play();
+
+    setTimeout(() => {
+      bgm.fade(0, 0.5, 4000);
+    }, 500); 
+  </script>
+
+  <style type="text/css">
+    * {
+      cursor: url('https://haru-hayazame.nekoweb.org/Cursor.ani'),
+        url('https://haru-hayazame.nekoweb.org/Cursor.gif'),
+        auto !important;
+    }
+  </style>
+
+  <script>
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+      document.getElementById('profileImage').src = `./Assets/${page}.gif`;
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>
